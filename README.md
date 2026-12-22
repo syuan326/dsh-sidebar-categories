@@ -24,9 +24,16 @@
 
 ## 兼容性与回退
 
-针对 **DSH 0.2.2-rc.3**。在官方 `sidebar.session.action` 扩展位中注册分类控件，按实时导航元数据生成样式筛选规则；使用 `data-sidebar-scrollport` 标记与入口无障碍名称定位导航行。服务端仅通过 `webServer` 注册 `/api/dsh-sidebar-categories` 路由读写本地 JSON 文件，不替换侧栏，不改安装包，不修改 Agent 预设，不添加 Agent 工具。
+已移除 `package.json` 中对 `engines.dsh: "0.2.2-rc.3"` 的硬锁定并将 `engines.node` 放宽至 `>=20.0.0`（与同工作区其他 DSH 插件一致），补齐了 `main` 与 `./package.json` 导出，避免被后续 RC 或正式版清单校验拦截。客户端额外补充了以下跨版本容错：
+- `@deepseek-ai/dsh-client-ui-slots` 安全加载（缺失或变更时自动回退为字符串标题或入口 ID）。
+- `ctx.locale`、`ctx.slots.entriesOfSlot` / `subscribe`、`entry.options`、`usePanelInfo` 与 `unregister` 存在性保护及内置中英文兜底。
+- 兼容 `wide` 与 `collapsed` 侧栏展开状态属性（均未传入时默认按展开处理）。
+- `--dsw-alias-*` 主题变量多级回退（兼容 `--dsw-alias-label-*` 与 `--dsw-alias-text-*` / `--dsw-alias-bg-*`）。
+- 导航行隐藏 CSS 在保留原 `[data-sidebar-scrollport] > nav > div:has(button[aria-label=...])` 的基础上，补充了 `a`、`title`、直系 `button`/`a` 及 `nav li` 等限定在导航区内的常见结构变体。
 
-依赖本版本侧栏的导航行结构；DSH 升级后需要重新验证。停用或卸载本插件并刷新，即恢复原始导航。当前分类控件依附新建会话入口，没有创建会话权限的环境不在支持范围内。空分类可能只显示「更多」，可使用分类右侧按钮调整入口归属。
+在官方 `sidebar.session.action` 扩展位中注册分类控件，按实时导航元数据生成样式筛选规则。服务端仅通过 `webServer` 注册 `/api/dsh-sidebar-categories` 路由读写本地 JSON 文件，不替换侧栏，不改安装包，不修改 Agent 预设，不添加 Agent 工具。
+
+因隐藏导航行仍依赖 `[data-sidebar-scrollport]` 与 `nav` 区域，升级到更新的 DSH 大版本后仍需实机确认该 DOM 结构、`sidebar.session.action` 扩展位及 `@deepseek-ai/dsh-client-ui-slots` 外部模块是否变动。停用或卸载本插件并刷新，即恢复原始导航。当前分类控件依附新建会话入口，没有创建会话权限的环境不在支持范围内。空分类可能只显示「更多」，可使用分类右侧按钮调整入口归属。
 
 ## 验证状态
 

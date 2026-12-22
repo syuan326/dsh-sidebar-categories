@@ -3,16 +3,17 @@
   "version": "0.1.0",
   "description": "将左侧导航按工作、个人、开发分类，支持自行归类。",
   "type": "module",
+  "main": "index.js",
   "license": "MIT",
   "engines": {
-    "node": ">=24",
-    "dsh": "0.2.2-rc.3"
+    "node": ">=20.0.0"
   },
   "exports": {
     ".": "./index.js",
     "./client": "./lib/client.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
   },
   "files": [
     "index.js",
