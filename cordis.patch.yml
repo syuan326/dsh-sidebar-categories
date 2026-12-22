@@ -1,3 +1,6 @@
+# 可选：在 config 下自定义 DSH_HOME 或持久化 JSON 路径
+# dshHome: /root/.dsh
+# storagePath: /root/.dsh/storages/dsh-sidebar-categories.json
 - insert:
     - id: sidebar-categories
       name: dsh-plugin-sidebar-categories
